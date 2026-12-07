@@ -1,0 +1,222 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1021;
+  color: #f3f5ff;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stage-wrap {
+  position: relative;
+  background: #141830;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+#stage-wrap.ratio-16-9 {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+}
+
+#stage-wrap.ratio-9-16 {
+  width: min(100vw, calc(100vh * 9 / 16));
+  height: min(100vh, calc(100vw * 16 / 9));
+}
+
+#stage-wrap.export-mode {
+  width: 100vw !important;
+  height: 100vh !important;
+  box-shadow: none;
+}
+
+#scene-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#badge-overlay {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(13, 18, 38, 0.72);
+  border: 1px solid rgba(136, 174, 255, 0.28);
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+}
+
+#badge-overlay .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffcf4d;
+  box-shadow: 0 0 8px #ffcf4d;
+}
+
+#fov-label {
+  color: #82e6ff;
+  font-variant-numeric: tabular-nums;
+  padding-left: 6px;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+#hud {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 286px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(14, 18, 38, 0.84);
+  border: 1px solid rgba(145, 178, 255, 0.25);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  z-index: 20;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+#hud.hidden,
+#btn-show-hud.hidden,
+#badge-overlay.hidden {
+  display: none !important;
+}
+
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.hud-header h1 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffe28a;
+}
+
+.hud-header p {
+  font-size: 11px;
+  color: #9eb0d8;
+  margin-top: 2px;
+}
+
+.control-row {
+  display: flex;
+  gap: 6px;
+}
+
+button {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e9efff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+button.primary {
+  background: linear-gradient(135deg, #d98c3e, #c95555);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+
+button.audio-btn {
+  background: rgba(110, 145, 215, 0.18);
+  border-color: rgba(145, 180, 245, 0.38);
+  color: #dce8ff;
+  font-weight: 600;
+  padding: 7px 10px;
+}
+
+button.audio-btn.playing-audio {
+  background: linear-gradient(135deg, #3a7bd5, #3a9d8f);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+button.active {
+  background: rgba(92, 164, 255, 0.28);
+  border-color: #70b7ff;
+  color: #fff;
+}
+
+#btn-hide-hud {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+#btn-show-hud {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  padding: 7px 12px;
+  background: rgba(14, 18, 38, 0.8);
+  border: 1px solid rgba(145, 178, 255, 0.35);
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #b7c6eb;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #ffae42;
+  cursor: pointer;
+}
+
+.hud-tip {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #8b9cc4;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 8px;
+}
+
+kbd {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  color: #fff;
+}
